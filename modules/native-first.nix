@@ -8,17 +8,23 @@ let
     ln -s ${config.programs.nixvim.build.package}/bin/nvim $out/bin/nvim
   '';
 
+  # A fixed path that each switch repoints, so shells opened before a switch
+  # pick up the new nvim too (a store path in PATH would stay on the old one).
+  nvimBin = "${config.home.homeDirectory}/.local/share/nixvim-bin";
+
   # /etc/profile.d/nix.sh puts the nix profiles in front of /usr/bin; move them
   # to the back. KDE takes its session environment from a login shell, so
   # doing this in .zprofile covers apps started from the desktop too.
   reorderPath = ''
-    path=(${nixvim}/bin ''${path:#(${nixvim}/bin|$HOME/.nix-profile/bin|/nix/var/nix/profiles/default/bin)} $HOME/.nix-profile/bin /nix/var/nix/profiles/default/bin)
+    path=(${nvimBin} ''${path:#(${nvimBin}|/nix/store/*-nixvim-bin/bin|$HOME/.nix-profile/bin|/nix/var/nix/profiles/default/bin)} $HOME/.nix-profile/bin /nix/var/nix/profiles/default/bin)
     export XDG_DATA_DIRS=/usr/local/share:/usr/share:$XDG_DATA_DIRS
   '';
 in
 {
   # Sets XDG_DATA_DIRS, locale archive etc. so nix programs work at all
   targets.genericLinux.enable = true;
+
+  home.file.".local/share/nixvim-bin".source = "${nixvim}/bin";
 
   programs.zsh.profileExtra = reorderPath;
   programs.zsh.initContent = reorderPath;
