@@ -1,11 +1,14 @@
 # For non-NixOS hosts: the distro's packages win over nix ones, so they get
 # updated by the distro's package manager. Nix only fills in what the distro
-# lacks. nvim is the exception since nixvim's build carries the plugins.
+# lacks. nvim is the exception since nixvim's build carries the plugins; vim
+# and vi point at it too so they don't fall through to /usr/bin/vim.
 { config, pkgs, ... }:
 let
   nixvim = pkgs.runCommand "nixvim-bin" { } ''
     mkdir -p $out/bin
-    ln -s ${config.programs.nixvim.build.package}/bin/nvim $out/bin/nvim
+    for name in nvim vim vi; do
+      ln -s ${config.programs.nixvim.build.package}/bin/nvim $out/bin/$name
+    done
   '';
 
   # A fixed path that each switch repoints, so shells opened before a switch
