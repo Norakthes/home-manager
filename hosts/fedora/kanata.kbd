@@ -14,7 +14,7 @@
 ;; unchanged.
 (defalias
   oomkill (switch
-    ((and lctl lalt)) (multi lalt prtsc f) break
+    ((and lctl lalt)) (multi prtsc f) break
     () bspc break)
 )
 
