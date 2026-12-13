@@ -4,9 +4,21 @@
 )
 
 (defsrc
-  caps esc lctl lmet ins
+  caps esc lctl lmet ins bspc
 )
 
+;; Ctrl+Alt+Backspace = emergency memory kill: sends Alt+SysRq+F, so the kernel
+;; kills the process using the most memory right away. It works even when the
+;; desktop is frozen, because the kernel handles SysRq itself (kanata only has
+;; to forward the keys). Backspace on its own, or with other modifiers, is
+;; unchanged.
+(defalias
+  oomkill (switch
+    ((and lctl lalt)) (multi lalt prtsc f) break
+    () bspc break)
+)
+
+;; ins sends prtsc, which Linux treats as the SysRq key (this keyboard has none)
 (deflayer base
-  esc caps lctl lmet prtsc
+  esc caps lctl lmet prtsc @oomkill
 )
