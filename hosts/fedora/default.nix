@@ -108,6 +108,9 @@
       ExecStart = "${pkgs.kanata-with-cmd}/bin/kanata --cfg ${./kanata.kbd}";
       Restart = "on-failure";
       RestartSec = 3;
+      # The desktop's group has reserved RAM, so the emergency key in
+      # kanata.kbd still gets through when apps have used up all memory.
+      Slice = "session.slice";
     };
     Install.WantedBy = [ "default.target" ];
   };
