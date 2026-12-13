@@ -7,6 +7,7 @@
     ./ssh.nix
     ./nixvim.nix
     ./nvim-debug.nix
+    ./nvim-claude.nix
     ./zsh.nix
     ./zsh-startup-log.nix
   ];
