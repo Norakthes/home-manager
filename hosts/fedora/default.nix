@@ -6,6 +6,7 @@
     ../../modules/workstation.nix
     ../../modules/documents.nix
     ../../modules/documents-backup.nix
+    ../../modules/nvim-claude.nix  # uses the native claude in ~/.local/bin
   ];
 
   home.sessionPath = [
